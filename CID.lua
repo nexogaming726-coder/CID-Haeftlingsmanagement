@@ -1,17 +1,6 @@
 term.clear()
 term.setCursorPos(1, 1)
 
-print("Herzlich Willkommen im CID system")
-print()
-print("Sie sind im Datenprogramm wo sie die Verbrecher eintragen!")
-print("==========Was moechten sie machen?===========|")
-print("                                             |")
-print("-Hinzufuegen (1)                             |")
-print("-Loeschen    (2)                             |")
-print("-Alles anzeigen (3)                          |")
-print("                                             |")
-print("=============================================|")
-
 local DB_FILE = "CID.db"
 
 local function saveList(list)
@@ -33,6 +22,24 @@ end
 local CIDlist = loadList()
 
 while true do
+    print("Herzlich Willkommen im CID Haeftlingsmanager!!!")
+    print()
+    print("==========     ==      ======== ")
+    print("==             ==      ==     ==")
+    print("==             ==      ==      =")
+    print("==             ==      ==      =")
+    print("==             ==      ==     ==")
+    print("==========     ==      ======== ")
+    print()
+    print("Hier kontrollieren sie daten der Haeftlinge!")
+    print()
+    print("==========Was moechten sie machen?===========|")
+    print("                                             |")
+    print("-Haefling(e) hinzufuegen (1)                 |")
+    print("-Haefling(e) loeschen    (2)                 |")
+    print("-Alle Haeftlinge anzeigen (3)                |")
+    print("                                             |")
+    print("=============================================|")
     term.write("Eingabe > ")
     local eingabe = read()
 
@@ -44,10 +51,21 @@ while true do
             if eintragen == "back" then
                 break
             end
+            while true do
+                print("Wollen sie noch weitere person eintragen?")
+                print("Wenn 'Nein' dann geben sie 'Nein' ein!")
+                term.write("> ")
+                local weiter = read()
+                if weiter == "Nein" then
+                    break
+                end
+                table.insert(CIDlist, weiter)
+                saveList(CIDlist)
+            end
             table.insert(CIDlist, eintragen)
             saveList(CIDlist)
         end
-        elseif eingabe == "2" then
+    elseif eingabe == "2" then
         while true do
             print("Wen moechten sie entfernen?")
             term.write("> ")
@@ -55,18 +73,19 @@ while true do
             if entfernen == "back" then
                 break
             end
-            for i, v in ipairs(CIDlist) do
-                if v == entfernen then
-                    table.remove(CIDlist, i)
-                    saveList(CIDlist)
-                    print("Entfernt: " .. v)
-                    break
-                end
-            end
+            print("Entfernt: " .. CIDlist[tonumber(entfernen)])
+            table.remove(CIDlist, tonumber(entfernen))
+            saveList(CIDlist)    
         end
     elseif eingabe == "3" then
+        print("=====================================")
+        print("Eingetragene Haeftlinge")
+        print("=====================================")
         for i,v in ipairs(CIDlist) do
             print(i,v)
         end
+        print()
+        print("Press Enter to exit")
+        read()
     end
 end
