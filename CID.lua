@@ -4,12 +4,13 @@ term.setCursorPos(1, 1)
 print("Herzlich Willkommen im CID system")
 print()
 print("Sie sind im Datenprogramm wo sie die Verbrecher eintragen!")
-print("Was moechten sie machen?")
-print()
-print("-Hinzufuegen")
-print("-Loeschen")
-print("-Alles anzeigen")
-print()
+print("=========Was moechten sie machen?==========")
+print("                                          |")
+print("-Hinzufuegen                              |")
+print("-Loeschen                                 |")
+print("-Alles anzeigen                           |")
+print("                                          |")
+print("===========================================")
 
 local DB_FILE = "CID.db"
 
@@ -32,7 +33,7 @@ end
 local CIDlist = loadList()
 
 while true do
-    term.write("> ")
+    term.write("Eingabe > ")
     local eingabe = read()
 
     if eingabe == "Hinzufuegen" then
@@ -40,7 +41,7 @@ while true do
             print("Wen moechten sie eintragen?")
             term.write("> ")
             local eintragen = read()
-            if eintragen == "exit" then
+            if eintragen == "back" then
                 break
             end
             table.insert(CIDlist, eintragen)
@@ -51,7 +52,7 @@ while true do
             print("Wen moechten sie entfernen?")
             term.write("> ")
             local entfernen = read()
-            if entfernen == "exit" then
+            if entfernen == "back" then
                 break
             end
             for i, v in ipairs(CIDlist) do
